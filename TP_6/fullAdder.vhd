@@ -15,10 +15,10 @@ begin
 
     process (op)
         begin
-            if (op='0') then
-                ov<= op or not(a and b) or not r;
+            if (op='0') then--Overflow en suma y resta solo que dependiendo de op se elige la operacion
+                ov<= (not(r) and b and a) or (r and not(b) and not(a));
             elsif (op='1') then
-                ov<= ((op or r) and b) xor a;--falta este punto
+                ov<= (not(r) and b and not(a)) or (r and not(b) and a);
             end if;
     end process;
     
