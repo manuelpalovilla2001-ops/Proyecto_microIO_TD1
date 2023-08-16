@@ -1,43 +1,11 @@
-----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
--- 
--- Create Date: 21.09.2022 13:09:06
--- Design Name: 
--- Module Name: generadorSecuencia - Behavioral
--- Project Name: 
--- Target Devices: 
--- Tool Versions: 
--- Description: 
--- 
--- Dependencies: 
--- 
--- Revision:
--- Revision 0.01 - File Created
--- Additional Comments:
--- 
-----------------------------------------------------------------------------------
-
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-
-
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
-
 entity generadorSecuencia is
-    Port ( clk : in STD_LOGIC;
-           rst : in STD_LOGIC;
-           gen : in STD_LOGIC;
-           salida : out STD_LOGIC);
+    Port ( clk : in std_logic;
+           rst : in std_logic;
+           gen : in std_logic;
+           salida : out std_logic);
 end generadorSecuencia;
 
 architecture Behavioral of generadorSecuencia is
