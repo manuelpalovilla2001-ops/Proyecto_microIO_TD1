@@ -26,23 +26,23 @@ contador : process(clk)
 begin 
     if rising_edge(clk) then
         if rst='1' then
-             salidaM_2 <= '0';
-             salidaM <= '0';
-             contador_M<=to_unsigned(1,N);
-        elsif ena ='1' then 
+            salidaM_2 <= '0';
+            salidaM <= '0';
+            contador_M <= (others => '0');
+
+        elsif(ena = '1' and rst = '0') then 
             contador_M <= contador_M + 1;
-            
-            if contador_M = M_2 then
+
+            if (contador_M = unsigned(M_2)) then
                 salidaM_2 <= '1';
             else
                 salidaM_2 <= '0';
             end if;    
-               
-            if contador_M = M then
-            
+
+            if (contador_M = M) then
                 salidaM <= '1';
                 salidaM_2 <= '1';
-                contador_M <= to_unsigned(1,N);
+                contador_M <= (others => '0');
             else    
                 salidaM <= '0';
             end if;

@@ -20,39 +20,21 @@ begin
 
 process(clk)
 begin
+
     if(rising_edge(clk)) then
-        if(rst = '1') then
-       
-            cnt <= (others => '0');
-            
-        elsif(ena = '1' and rst = '0') then
-              
+        if(rst = '1') then       
+            cnt <= (others => '0');            
+        elsif(ena = '1' and rst = '0') then              
               cnt <= cnt + 1;
-        end if;
-        
-        if(cnt < unsigned(p)) then
-            
-            salida <= '0';
-        else
-            
-            salida <= '1';
-            cnt <= (others => '0');    
-
-        end if;
-
+                if(cnt = unsigned(p)) then            
+                    salida <= '1';
+                    cnt <= (others => '0');
+                else            
+                    salida <= '0';  
+                end if;
+        end if;                
     end if;
 
-
 end process;
-
-
-
-
-
-
-
-
-
-
 
 end Behavioral;
