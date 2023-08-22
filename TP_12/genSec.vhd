@@ -1,66 +1,38 @@
-----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
--- 
--- Create Date: 20.10.2022 09:56:38
--- Design Name: 
--- Module Name: genSec - Behavioral
--- Project Name: 
--- Target Devices: 
--- Tool Versions: 
--- Description: 
--- 
--- Dependencies: 
--- 
--- Revision:
--- Revision 0.01 - File Created
--- Additional Comments:
--- 
-----------------------------------------------------------------------------------
-
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
-
 entity genSec is
-    Port ( clk : in STD_LOGIC;
-           rst : in STD_LOGIC;
-           ena : in STD_LOGIC;
-           y : out STD_LOGIC_VECTOR (3 downto 0));
+    Port ( clk : in std_logic;
+           rst : in std_logic;
+           ena : in std_logic;
+           y : out std_logic_vector (3 downto 0));
 end genSec;
 
 architecture Behavioral of genSec is
+
 type state_type is(stA, stB, stC, stD);
 signal state, next_state: state_type;
-signal salida_s : STD_LOGIC_VECTOR (3 downto 0);
-
-
+signal salida_s : std_logic_vector (3 downto 0);
+signal salida_R : std_logic_vector (3 downto 0);
 
 begin
 
 Estado:process(clk)
 begin
     if(rising_edge (clk)) then
-        if rst = '1' then
-        state <= stA;
+        if rst = '0' then
+            state <= stA;
+            salida_R <= "0000";
         else
-        state <= next_state;
+            state <= next_state;
+            salida_R <= salida_s;
         end if;
     end if;
 end process;
 
 y <= salida_s;
 
-salida: process (state)
+logicaSalida: process (state)
 begin
 
     case(state) is
@@ -107,6 +79,5 @@ begin
       end case;          
     
 end process;
-
 
 end Behavioral;

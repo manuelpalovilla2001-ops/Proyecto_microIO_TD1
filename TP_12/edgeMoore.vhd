@@ -1,41 +1,11 @@
-----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
--- 
--- Create Date: 20.10.2022 09:23:43
--- Design Name: 
--- Module Name: edgeMoore - Behavioral
--- Project Name: 
--- Target Devices: 
--- Tool Versions: 
--- Description: 
--- 
--- Dependencies: 
--- 
--- Revision:
--- Revision 0.01 - File Created
--- Additional Comments:
--- 
-----------------------------------------------------------------------------------
-
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
-
 entity edgeMoore is
-    Port ( clk : in STD_LOGIC;
-           rst : in STD_LOGIC;
-           d : in STD_LOGIC;
-           y : out STD_LOGIC);
+    Port ( clk : in std_logic;
+           rst : in std_logic;
+           d : in std_logic;
+           y : out std_logic);
 end edgeMoore;
 
 architecture Behavioral of edgeMoore is
@@ -43,8 +13,7 @@ architecture Behavioral of edgeMoore is
  type state_type is(stA, stB, stC);
  signal state, next_state: state_type;
  signal salida_s : std_logic;
-
-
+ signal salida_R : std_logic;--Use esta signal aunque se pudo haber omitido
 
 begin
 
@@ -52,17 +21,18 @@ Estado:process(clk)
 begin
     if(rising_edge (clk)) then
         if rst = '1' then
-        
-        state <= stA;
-        y <= '0';
+            state <= stA;
+            salida_R <= '0';
         else
-        state <= next_state;
-        y <= salida_s;
+            state <= next_state;
+            salida_R <= salida_s;
         end if;
     end if;
 end process;
 
-salida: process (state)
+y <= salida_s;
+
+logicaSalida: process (state)
 begin
 
     case(state) is
@@ -74,14 +44,10 @@ begin
             salida_s <= '0';
         when others =>
             salida_s <= '0';
-      end case;
-      
-   
-
+      end case;         
 end process;
 
-
-logica: process(state,d)
+logicaEstadoFuturo: process(state,d)
 begin
 
     next_state <= state;
@@ -89,9 +55,9 @@ begin
         when stA =>
             if d = '1' then
                 next_state <= stB;
-            end if;
-        
-        
+--            else
+--                next_state <= stA;
+            end if;                
         when stB =>
             if d = '1' then
                 next_state <= stC;
@@ -100,17 +66,13 @@ begin
             end if;
         when stC =>
             if d = '0' then
-                next_state <= stA;
-            end if;
+--                next_state <= stC;
+--            else
+                next_state <= stA;    
+            end if;            
         when others =>
              next_state <= stA;
-      end case;          
-    
+      end case;              
 end process;
-
-
-
-
-
 
 end Behavioral;
