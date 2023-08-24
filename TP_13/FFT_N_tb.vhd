@@ -52,11 +52,24 @@ end process;
 stim_proc: process
 begin--Me encargo de las entradas
 
-    t(0) <= '0';
-    wait until falling_edge (rst); 
-    t(0) <= '0';     wait for 500 ns;
-    t(0) <= '1';     wait for 500 ns;
-
+    ena <= '1'; t <= (others => '0'); wait for 100 ns;
+    ena <= '1'; t <= (others => '1'); wait for 100 ns;
+    ena <= '1'; t <= "0001"; wait for 100 ns;
+    ena <= '1'; t <= "0010"; wait for 100 ns;
+    ena <= '1'; t <= "0011"; wait for 100 ns;
+    ena <= '1'; t <= "0100"; wait for 100 ns;
+    ena <= '1'; t <= "0101"; wait for 100 ns;
+    ena <= '1'; t <= "0110"; wait for 100 ns;
+    ena <= '1'; t <= "0111"; wait for 100 ns;
+    ena <= '1'; t <= "1000"; wait for 100 ns;
+    
+    ena <= '1'; t <= "1001"; wait for 100 ns;
+    ena <= '1'; t <= "1010"; wait for 100 ns;
+    ena <= '1'; t <= "1011"; wait for 100 ns;
+    ena <= '1'; t <= "1100"; wait for 100 ns;
+    ena <= '1'; t <= "1101"; wait for 100 ns;
+    ena <= '1'; t <= "1110"; wait for 100 ns;
+    ena <= '1'; t <= "1111"; wait for 100 ns;
 
 end process;
 
