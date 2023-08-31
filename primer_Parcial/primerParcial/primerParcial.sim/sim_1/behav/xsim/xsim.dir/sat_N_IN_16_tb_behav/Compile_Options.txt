@@ -1,1 +1,0 @@
--wto "af2aa7a48d274f8a9c3786a6ed06e883" --incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "secureip" -L "xpm" --snapshot "sat_N_IN_16_tb_behav" "xil_defaultlib.sat_N_IN_16_tb" -log "elaborate.log" 
