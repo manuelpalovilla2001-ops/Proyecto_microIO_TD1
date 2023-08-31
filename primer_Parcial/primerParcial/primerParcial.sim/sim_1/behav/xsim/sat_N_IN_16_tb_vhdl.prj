@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../primerParcial.srcs/sources_1/new/sat.vhd" \
+"../../../../primerParcial.srcs/sim_1/imports/primer_Parcial/sat_N_IN_16_tb.vhd" \
+
+# Do not sort compile order
+nosort
