@@ -26,8 +26,8 @@ begin
         elsif(ena = '1') then
             if(dir = '1') then           
                 cnt <= cnt + 1;               
---            else            
---                cnt <= cnt - 1;            
+            else            
+                cnt <= cnt - 1;            
             end if;        
         end if;        
     end if;

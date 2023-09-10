@@ -15,15 +15,15 @@ component stopWatch is
                 stop : in std_logic;
                 salida: out std_logic_vector (N - 1 downto 0));  
     end component;
-
+    
 signal rst : std_logic;
 signal start : std_logic;
 signal stop   : std_logic;
 signal salida   : std_logic_vector (N - 1 downto 0);
-           
-    -- Clk --
-    signal clk : std_logic := '0';
-    constant clk_period : time := 10 ns;   
+
+signal clk : std_logic := '0';           
+constant clk_period : time := 10 ns;   
+
 begin
 
 uut: stopWatch
@@ -43,20 +43,32 @@ end process;
 resetProc :process
 begin      
     rst <= '1';     wait for 50 ns;
---    rst <= '0';     wait;
+    rst <= '0';     wait;
 end process;
 
 stimProc :process
 begin      
-    start <= '0'; stop <= '0'; wait for 20 ns;
+    start <= '0'; stop <= '0'; wait for 60 ns;--A
     wait until rising_edge (clk); 
-    start <= '1'; stop <= '0'; wait for 10 ns;
+    start <= '1'; stop <= '0'; wait for 10 ns;--B
     wait until rising_edge (clk);
---    start <= '0'; stop <= '1'; wait for 10 ns;
---    wait until rising_edge (clk);
---    ena <= '1'; d <= (others => '0'); dl <= '1';  
---    wait until rising_edge (clk);
---    dl <= '0'; 
+    start <= '0'; stop <= '0'; wait for 60 ns;--B
+    wait until rising_edge (clk);
+    start <= '0'; stop <= '1'; wait for 10 ns;--C
+    wait until rising_edge (clk);
+    start <= '0'; stop <= '0'; wait for 60 ns;--C
+    wait until rising_edge (clk);
+    start <= '1'; stop <= '0'; wait for 10 ns;--B
+    wait until rising_edge (clk);
+    start <= '0'; stop <= '0'; wait for 60 ns;--B
+    wait until rising_edge (clk);
+    start <= '0'; stop <= '1'; wait for 10 ns;--C
+    wait until rising_edge (clk);
+    start <= '0'; stop <= '0'; wait for 60 ns;--C
+    wait until rising_edge (clk);
+    start <= '0'; stop <= '1'; wait for 10 ns;--A
+    wait until rising_edge (clk);
+    start <= '0'; stop <= '0'; wait for 60 ns;--A
     wait;
 end process;
 
