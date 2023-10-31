@@ -6,7 +6,7 @@ use IEEE.NUMERIC_STD.ALL;
 --Lo que entendi de este ejercicio fue que usaremos el contador para aumentar el contador(movernos de una posicon de mem a otra)
 --y con la carga paralela podremos ir a una posicion de mem especifica
 entity pc is
-    Generic ( DATA_BITS : integer := 10);--Si tengo 1024 posiciones de memoria, por qué es 16? No debería ser 10?
+    Generic ( DATA_BITS : integer := 16);--Si tengo 1024 posiciones de memoria, por qué es 16? No debería ser 10?
     Port (   clk : in std_logic; -- Clock
              rst : in std_logic; -- Reset sincronico
              ena : in std_logic; -- Enable, cuando está habilitado incrementa el addr en 1
@@ -20,9 +20,7 @@ architecture Behavioral of pc is
 
 component pcMem--No es necesario usar todas las variables en un component (RECORDAR)
     port (  clka : in std_logic;
-            wea : in std_logic_vector(0 downto 0);--Esto se supone que lo toco en el tb
             addra : in std_logic_vector(9 downto 0);
-            dina : in std_logic_vector(31 downto 0);--Esto tambien lo toco en el tb
             douta : out std_logic_vector(31 downto 0)
             );
 end component;
@@ -35,9 +33,7 @@ begin
 InstA : pcMem
 PORT MAP (
             clka => clk,
-            wea => (others => '0'),
             addra => addr_s,
-            dina => (others => '0'),
             douta => data
             );
     
@@ -54,7 +50,7 @@ begin
                 addr_cnt <= (others => '0');   
                                                          
             elsif (pl = '1') then          
-                addr_cnt <= unsigned(plAddr);
+                addr_cnt <= unsigned(plAddr(9 downto 0));
                 
             elsif (pl = '0') then     
                 addr_cnt <= addr_cnt + 1;

@@ -23,6 +23,7 @@ signal salida_R : std_logic_vector (dataSize-1 downto 0);--Cambia en la MdE
 signal salida_s : std_logic_vector (dataSize-1 downto 0);--Buffer final
 
 signal dataRd_R : std_logic := '0';
+signal dataRx_S : std_logic_vector (dataSize - 1 downto 0);
 
 constant M : integer := integer ( real(sysClk / baudRate));
 -------------------------------------------
@@ -33,7 +34,9 @@ constant N : integer := integer(ceil(log2(real(M))));
 signal contador_M: unsigned(N-1 downto 0) := (others => '0');
 
 begin
- 
+
+dataRx <= dataRx_S;
+
 contador : process(clk)
 begin
     if rising_edge(clk) then
@@ -58,29 +61,25 @@ begin
         if rst = '1' then
             state <= st_Start;
             salida_s <= (others=>'0');
---            salida_R <= (others=>'0');
+            dataRx_S <= (others=>'0');
         else
             state <= next_state;
---            salida_s <= salida_R;
-            if (dataRd_R = '1') then
-                dataRx <= salida_R;
---            else
---                salida_s <= salida_s;
-            end if;            
+            dataRx_S <= salida_R;          
         end if;
     end if;
 end process;                   
             
 dataRd <= dataRd_R;            
---dataRx <= salida_s;
+dataRx <= dataRx_S;
 
-logicaSalida: process (state, rx, salidaM)
+logicaSalida: process (state, rx, salidaM, dataRx_S)
 begin
-    dataRd_R <= '0';            
+    dataRd_R <= '0';
+    salida_R <= dataRx_S;            
     case(state) is
         when st_Start =>
             if rx = '0' and state = st_Start then
-                dataRd_R <= '0';            
+                dataRd_R <= '0';
             end if; 
         when st_Bit_0 =>
             if salidaM = '1' then

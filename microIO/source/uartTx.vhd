@@ -24,6 +24,7 @@ signal state, next_state: state_type;
 signal salida_s : std_logic := '1';
 
 signal ready_S : std_logic;
+signal tx_S : std_logic;
 
 constant M : integer := integer ( real(sysClk / baudRate));
 -------------------------------------------
@@ -59,88 +60,71 @@ begin
     if(rising_edge (clk)) then
         if rst = '1' then
             state <= st_Start;
+            tx_S <= '1';--Añado
         else
             state <= next_state;
+            tx_S <= salida_S;--Añado
+            ready <= ready_S;
         end if;
     end if;
 end process;
 
-ready <= ready_S;
-tx <= salida_s;
+tx <= tx_S;
 
-logicaSalida: process (state, dataWr, salidaM)
+logicaSalida: process (state, dataWr, salidaM, dataTx, tx_S)
 begin
     ready_S <= '0';
+    salida_S <= tx_S;--Añado
     case(state) is
         when st_Start =>
             if dataWr = '1' then
                 ready_S <= '0';
                 salida_s <= '0';
-            else
-                salida_s <= salida_s;
             end if; 
         when st_Bit_0 =>
             if salidaM = '1' then
                 ready_S <= '0';
-                salida_s <= dataTx(0);
-            else
-                salida_s <= salida_s;                
+                salida_s <= dataTx(0);              
             end if; 
         when st_Bit_1 =>
             if salidaM = '1' then
                 ready_S <= '0';
-                salida_s <= dataTx(1);
-            else
-                salida_s <= salida_s;                
+                salida_s <= dataTx(1);              
             end if; 
         when st_Bit_2 =>
             if salidaM = '1' then
                 ready_S <= '0';
-                salida_s <= dataTx(2);
-            else
-                salida_s <= salida_s;                
+                salida_s <= dataTx(2);             
             end if; 
         when st_Bit_3 =>
             if salidaM = '1' then
                 ready_S <= '0';
-                salida_s <= dataTx(3);
-            else
-                salida_s <= salida_s;                
+                salida_s <= dataTx(3);             
             end if; 
         when st_Bit_4 =>
             if salidaM = '1' then
                 ready_S <= '0';
-                salida_s <= dataTx(4);
-            else
-                salida_s <= salida_s;                
+                salida_s <= dataTx(4);              
             end if; 
         when st_Bit_5 =>
             if salidaM = '1' then
                 ready_S <= '0';
-                salida_s <= dataTx(5);
-            else
-                salida_s <= salida_s;                
+                salida_s <= dataTx(5);               
             end if; 
         when st_Bit_6 =>
             if salidaM = '1' then
                 ready_S <= '0';
-                salida_s <= dataTx(6);
-            else
-                salida_s <= salida_s;                
+                salida_s <= dataTx(6);              
             end if; 
         when st_Bit_7 =>
             if salidaM = '1' then
                 ready_S <= '0';
-                salida_s <= dataTx(7);
-            else
-                salida_s <= salida_s;                
+                salida_s <= dataTx(7);               
             end if; 
         when st_Stop =>
             if salidaM = '1' then
                 ready_S <= '1';                
-                salida_s <= '1';         
-            else
-                salida_s <= salida_s;                                  
+                salida_s <= '1';                                         
             end if; 
         when others =>
             ready_S <= '0';

@@ -72,10 +72,12 @@ ov_r_q <=   ov_r_q_superior when signoA='1' and signoB='0' and signoR='0' else
  
 sum <=  sum_s(DATA_BITS-1 downto 0) when (ov_s_q = '0') else
         "0111111111111111" when sum_s(15) = '1' and ov_s_q = ov_s_q_superior and sat = '1' else
-        "1000000000000000" when sum_s(15) = '0' and ov_s_q = ov_s_q_inferior and sat = '1';
+        "1000000000000000" when sum_s(15) = '0' and ov_s_q = ov_s_q_inferior and sat = '1' else
+        (others => '0');
       
 res <=  res_s (DATA_BITS-1 downto 0) when (ov_r_q = '0') else
         "0111111111111111" when res_s(15) = '1' and ov_r_q = ov_r_q_superior and sat = '1' else
-        "1000000000000000" when res_s(15) = '0' and ov_r_q = ov_r_q_inferior and sat = '1';
+        "1000000000000000" when res_s(15) = '0' and ov_r_q = ov_r_q_inferior and sat = '1' else
+        (others => '0');
     
 end Behavioral;
