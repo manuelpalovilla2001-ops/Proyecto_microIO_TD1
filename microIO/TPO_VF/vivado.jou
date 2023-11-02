@@ -1,0 +1,47 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Thu Nov  2 08:33:29 2023
+# Process ID: 4476
+# Current directory: D:/Vivado_Proyectos/TPO_VF
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent20512 D:\Vivado_Proyectos\TPO_VF\TPO_VF.xpr
+# Log file: D:/Vivado_Proyectos/TPO_VF/vivado.log
+# Journal file: D:/Vivado_Proyectos/TPO_VF\vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project D:/Vivado_Proyectos/TPO_VF/TPO_VF.xpr
+update_compile_order -fileset sources_1
+launch_simulation
+source microIO_tb.tcl
+current_wave_config {Untitled 1}
+add_wave {{/microIO_tb/uut/ucInst}} 
+relaunch_sim
+run 100 us
+run 100 us
+relaunch_sim
+relaunch_sim
+run 100 us
+run 100 us
+run 100 us
+run 100 us
+run 100 us
+run 100 us
+run 100 us
+relaunch_sim
+run 100 us
+relaunch_sim
+relaunch_sim
+close_sim
+launch_simulation
+source microIO_tb.tcl
+relaunch_sim
+relaunch_sim
+run 100 us
+relaunch_sim
+run 100 us
+relaunch_sim
+reset_run synth_1
+launch_runs synth_1 -jobs 4
+wait_on_run synth_1
+close_sim
