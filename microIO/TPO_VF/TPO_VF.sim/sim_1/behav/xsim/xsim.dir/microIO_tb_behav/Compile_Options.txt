@@ -1,1 +1,0 @@
--wto "f81dd504fb024d948115fdbb413da3be" --incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "secureip" -L "xpm" --snapshot "microIO_tb_behav" "xil_defaultlib.microIO_tb" -log "elaborate.log" 
