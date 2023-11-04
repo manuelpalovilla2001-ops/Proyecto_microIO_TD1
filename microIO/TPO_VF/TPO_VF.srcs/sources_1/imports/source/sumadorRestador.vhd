@@ -23,11 +23,11 @@ architecture Behavioral of sumadorRestador is
  signal b_s : unsigned(DATA_BITS downto 0);
  signal cbin_s: unsigned(0 downto 0);
  --------------------------------
- signal ov_r_q: STD_LOGIC;
+ signal ov_r_q: STD_LOGIC := '0';--Agrego '0'
  constant ov_r_q_superior: STD_LOGIC := '1';
  constant ov_r_q_inferior: STD_LOGIC := '1';
 --------------------------------
- signal ov_s_q: STD_LOGIC;
+ signal ov_s_q: STD_LOGIC := '0';-- agrego '0'
  constant ov_s_q_superior: STD_LOGIC := '1';
  constant ov_s_q_inferior: STD_LOGIC := '1';
  --------------------------------
@@ -68,16 +68,16 @@ ov_s_q <=   ov_s_q_superior when signoA='1' and signoB='1' and signoS='0' else
             
 ov_r_q <=   ov_r_q_superior when signoA='1' and signoB='0' and signoR='0' else
             ov_r_q_inferior when signoA='0' and signoB='1' and signoR='1' else
-            '0';
- 
-sum <=  sum_s(DATA_BITS-1 downto 0) when (ov_s_q = '0') else
-        "0111111111111111" when sum_s(15) = '1' and ov_s_q = ov_s_q_superior and sat = '1' else
-        "1000000000000000" when sum_s(15) = '0' and ov_s_q = ov_s_q_inferior and sat = '1' else
+            '0';           
+
+sum <=  sum_s(DATA_BITS-1 downto 0) when sat = '0' or ov_s_q = '0' else --Condicione de forma erronea que el resultado sea sum_s cuando ov_s_q = '0', 
+        ('0' , others => '1') when sum_s(15) = '1' and ov_s_q = ov_s_q_superior and sat = '1' else--pero no tuve en cuenta que quien define la saturacion es sat
+        ('1' , others => '0') when sum_s(15) = '0' and ov_s_q = ov_s_q_inferior and sat = '1' else--agregando la condicion de que no saturo mientras sat = '0' ahora cumple correctamente
         (others => '0');
       
-res <=  res_s (DATA_BITS-1 downto 0) when (ov_r_q = '0') else
-        "0111111111111111" when res_s(15) = '1' and ov_r_q = ov_r_q_superior and sat = '1' else
-        "1000000000000000" when res_s(15) = '0' and ov_r_q = ov_r_q_inferior and sat = '1'else
+res <=  res_s (DATA_BITS-1 downto 0) when sat = '0' or ov_r_q = '0' else --(ov_r_q = '0')
+        ('0' , others => '1') when res_s(15) = '1' and ov_r_q = ov_r_q_superior and sat = '1' else
+        ('1' , others => '0') when res_s(15) = '0' and ov_r_q = ov_r_q_inferior and sat = '1'else
         (others => '0');
     
 end Behavioral;

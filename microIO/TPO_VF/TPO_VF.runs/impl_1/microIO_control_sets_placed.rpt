@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Thu Nov  2 12:07:13 2023
+| Date         : Sat Nov  4 18:14:02 2023
 | Host         : LAPTOP-6510M7RD running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file microIO_control_sets_placed.rpt
 | Design       : microIO
@@ -58,12 +58,12 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              19 |            9 |
+| No           | No                    | No                     |              19 |           10 |
 | No           | No                    | Yes                    |               0 |            0 |
-| No           | Yes                   | No                     |              27 |           12 |
-| Yes          | No                    | No                     |               8 |            2 |
+| No           | Yes                   | No                     |              27 |           11 |
+| Yes          | No                    | No                     |               8 |            3 |
 | Yes          | No                    | Yes                    |               0 |            0 |
-| Yes          | Yes                   | No                     |              68 |           33 |
+| Yes          | Yes                   | No                     |              68 |           32 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
 
@@ -73,17 +73,17 @@ Table of Contents
 +----------------+--------------------------------------------------+-----------------------------------------+------------------+----------------+--------------+
 |  Clock Signal  |                   Enable Signal                  |             Set/Reset Signal            | Slice Load Count | Bel Load Count | Bels / Slice |
 +----------------+--------------------------------------------------+-----------------------------------------+------------------+----------------+--------------+
-|  clk_IBUF_BUFG | uartInst/uartRx_I//i__n_0                        | rst_IBUF                                |                1 |              4 |         4.00 |
-|  clk_IBUF_BUFG |                                                  | uartInst/uartRx_I/contador_M[6]_i_1_n_0 |                2 |              8 |         4.00 |
-|  clk_IBUF_BUFG |                                                  | ucInst/Q[6]                             |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | ucInst/Q[6]                                      |                                         |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | uartInst/uartRx_I//i__n_0                        | rst_IBUF                                |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG |                                                  | ucInst/Q[6]                             |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG |                                                  | uartInst/uartRx_I/contador_M[6]_i_1_n_0 |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | ucInst/Q[6]                                      |                                         |                3 |              8 |         2.67 |
 |  clk_IBUF_BUFG | ucInst/FSM_onehot_state_reg[5]_0[0]              | rst_IBUF                                |                4 |             10 |         2.50 |
-|  clk_IBUF_BUFG |                                                  | rst_IBUF                                |                7 |             11 |         1.57 |
-|  clk_IBUF_BUFG | pcInst/FSM_onehot_state_reg[6]_0[0]              | rst_IBUF                                |                5 |             11 |         2.20 |
+|  clk_IBUF_BUFG |                                                  | rst_IBUF                                |                6 |             11 |         1.83 |
 |  clk_IBUF_BUFG | uartInst/uartTx_I/FSM_onehot_state[9]_i_1__0_n_0 | rst_IBUF                                |                2 |             11 |         5.50 |
-|  clk_IBUF_BUFG | pcInst/E[0]                                      | rst_IBUF                                |               14 |             16 |         1.14 |
-|  clk_IBUF_BUFG | ucInst/Q[5]                                      | rst_IBUF                                |                7 |             16 |         2.29 |
-|  clk_IBUF_BUFG |                                                  |                                         |                9 |             19 |         2.11 |
+|  clk_IBUF_BUFG | pcInst/FSM_onehot_state_reg[6]_0[0]              | rst_IBUF                                |                4 |             11 |         2.75 |
+|  clk_IBUF_BUFG | ucInst/Q[5]                                      | rst_IBUF                                |                8 |             16 |         2.00 |
+|  clk_IBUF_BUFG | pcInst/E[0]                                      | rst_IBUF                                |               12 |             16 |         1.33 |
+|  clk_IBUF_BUFG |                                                  |                                         |               10 |             19 |         1.90 |
 +----------------+--------------------------------------------------+-----------------------------------------+------------------+----------------+--------------+
 
 

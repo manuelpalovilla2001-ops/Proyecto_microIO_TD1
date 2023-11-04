@@ -1,0 +1,4 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/Vivado_Proyectos/TPO_VF/TPO_VF.srcs/sources_1/imports/source/sumadorRestador.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'sumadorRestador'
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/Vivado_Proyectos/TPO_VF/TPO_VF.srcs/sim_1/imports/sim/microIO_tb.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'microIO_tb'
